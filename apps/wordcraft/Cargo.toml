@@ -4,7 +4,7 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 publish = false
-default-run = "wordcraft"
+default-run = "lyfe-write"
 description = "Lyfe Write desktop app"
 
 [lints]
@@ -75,3 +75,8 @@ craft = { workspace = true, features = ["update"] }
 # The nightly Windows identity: an explicit AppUserModelID, so Nightly gets its own taskbar
 # button instead of sharing the stable app's (#16335's rule for the suite).
 winsafe = { version = "=0.0.29", default-features = false, features = ["user", "shell"] }
+
+# The program is lyfe-write.exe (Lyfe Studio name); the package keeps its name.
+[[bin]]
+name = "lyfe-write"
+path = "src/main.rs"
