@@ -1,0 +1,291 @@
+{
+  "id": "wordcraft",
+  "name": "Lyfe Write",
+  "upgradeCode": "075497F9-E861-45D0-9C7F-A74F8C34E6BA",
+  "sources": [
+    "wordcraft.wxs"
+  ],
+  "icon": "assets/app-icon/wordcraft.ico",
+  "localization": [],
+  "extensions": [
+    "UI",
+    "Util"
+  ],
+  "payloads": [
+    "wordcraft-cli.exe",
+    "wordcraft.exe"
+  ],
+  "registry": [
+    [
+      "-1",
+      "Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\wordcraft.exe",
+      "",
+      "[#WordcraftExe]"
+    ],
+    [
+      "-1",
+      "Software\\RegisteredApplications",
+      "Lyfe Write",
+      "Software\\Lyfe Write\\Capabilities"
+    ],
+    [
+      "-1",
+      "Software\\Lyfe Write\\Capabilities",
+      "ApplicationName",
+      "Lyfe Write"
+    ],
+    [
+      "-1",
+      "Software\\Lyfe Write\\Capabilities",
+      "ApplicationDescription",
+      "Write and design documents; open and save Word files."
+    ],
+    [
+      "-1",
+      "Software\\Lyfe Write\\Capabilities",
+      "ApplicationIcon",
+      "\"[#WordcraftExe]\",0"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\wordcraft.exe",
+      "FriendlyAppName",
+      "Lyfe Write"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\wordcraft.exe\\shell\\open\\command",
+      "",
+      "\"[#WordcraftExe]\" \"%1\""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Lyfe Write.Document\\shell\\open\\command",
+      "",
+      "\"[#WordcraftExe]\" \"%1\""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.docx\\OpenWithProgids",
+      "Lyfe Write.Document",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\wordcraft.exe\\SupportedTypes",
+      ".docx",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Lyfe Write\\Capabilities\\FileAssociations",
+      ".docx",
+      "Lyfe Write.Document"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Lyfe Write.DocumentMacroEnabled\\shell\\open\\command",
+      "",
+      "\"[#WordcraftExe]\" \"%1\""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.docm\\OpenWithProgids",
+      "Lyfe Write.DocumentMacroEnabled",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\wordcraft.exe\\SupportedTypes",
+      ".docm",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Lyfe Write\\Capabilities\\FileAssociations",
+      ".docm",
+      "Lyfe Write.DocumentMacroEnabled"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Lyfe Write.Template\\shell\\open\\command",
+      "",
+      "\"[#WordcraftExe]\" \"%1\""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.dotx\\OpenWithProgids",
+      "Lyfe Write.Template",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\wordcraft.exe\\SupportedTypes",
+      ".dotx",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Lyfe Write\\Capabilities\\FileAssociations",
+      ".dotx",
+      "Lyfe Write.Template"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Lyfe Write.TemplateMacroEnabled\\shell\\open\\command",
+      "",
+      "\"[#WordcraftExe]\" \"%1\""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.dotm\\OpenWithProgids",
+      "Lyfe Write.TemplateMacroEnabled",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\wordcraft.exe\\SupportedTypes",
+      ".dotm",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Lyfe Write\\Capabilities\\FileAssociations",
+      ".dotm",
+      "Lyfe Write.TemplateMacroEnabled"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Lyfe Write.LegacyDocument\\shell\\open\\command",
+      "",
+      "\"[#WordcraftExe]\" \"%1\""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.doc\\OpenWithProgids",
+      "Lyfe Write.LegacyDocument",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\wordcraft.exe\\SupportedTypes",
+      ".doc",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Lyfe Write\\Capabilities\\FileAssociations",
+      ".doc",
+      "Lyfe Write.LegacyDocument"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Lyfe Write.LegacyTemplate\\shell\\open\\command",
+      "",
+      "\"[#WordcraftExe]\" \"%1\""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.dot\\OpenWithProgids",
+      "Lyfe Write.LegacyTemplate",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\wordcraft.exe\\SupportedTypes",
+      ".dot",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Lyfe Write\\Capabilities\\FileAssociations",
+      ".dot",
+      "Lyfe Write.LegacyTemplate"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Lyfe Write.RichText\\shell\\open\\command",
+      "",
+      "\"[#WordcraftExe]\" \"%1\""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.rtf\\OpenWithProgids",
+      "Lyfe Write.RichText",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\wordcraft.exe\\SupportedTypes",
+      ".rtf",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Lyfe Write\\Capabilities\\FileAssociations",
+      ".rtf",
+      "Lyfe Write.RichText"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Lyfe Write.OpenDocumentText\\shell\\open\\command",
+      "",
+      "\"[#WordcraftExe]\" \"%1\""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.odt\\OpenWithProgids",
+      "Lyfe Write.OpenDocumentText",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\wordcraft.exe\\SupportedTypes",
+      ".odt",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Lyfe Write\\Capabilities\\FileAssociations",
+      ".odt",
+      "Lyfe Write.OpenDocumentText"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Lyfe Write.Markdown\\shell\\open\\command",
+      "",
+      "\"[#WordcraftExe]\" \"%1\""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.md\\OpenWithProgids",
+      "Lyfe Write.Markdown",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\wordcraft.exe\\SupportedTypes",
+      ".md",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Lyfe Write.PlainText\\shell\\open\\command",
+      "",
+      "\"[#WordcraftExe]\" \"%1\""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.txt\\OpenWithProgids",
+      "Lyfe Write.PlainText",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\wordcraft.exe\\SupportedTypes",
+      ".txt",
+      ""
+    ]
+  ],
+  "mode": "dualScope"
+}
