@@ -71,7 +71,7 @@ impl From<Appearance> for String {
 /// setting and never changes with it.
 ///
 /// `Auto` (the default) keeps the display scale the system reports. A chosen size is absolute, as in
-/// PhotoCraft and Lyfe PDF (#822): "100%" is one screen pixel per point whatever the display reports,
+/// Lyfe Photo and Lyfe PDF (#822): "100%" is one screen pixel per point whatever the display reports,
 /// so a system that guesses 200 % (a bare window manager on X11, where winit falls back to the
 /// monitor's DPI) doesn't make "100%" draw at 200 %. The display's scale is divided back out in
 /// [`InterfaceSize::zoom_factor`].
@@ -84,7 +84,7 @@ impl InterfaceSize {
     pub const MAX: u16 = 300;
     /// Follow the display scale the system reports.
     pub const AUTO: InterfaceSize = InterfaceSize(None);
-    /// The sizes File › Options offers after Auto, in percent (PhotoCraft's and Lyfe PDF's).
+    /// The sizes File › Options offers after Auto, in percent (Lyfe Photo's and Lyfe PDF's).
     pub const PRESETS: [u16; 12] = [75, 80, 85, 90, 95, 100, 125, 150, 175, 200, 250, 300];
 
     /// A chosen size from any number: rounded and clamped to 50–300 %; `None` for NaN or infinity.
@@ -229,6 +229,12 @@ impl Animations {
             Animations::On => "On",
             Animations::Off => "Off",
         }
+    }
+
+    /// [`Self::motion`] for a window drawn by the processor when `software`: `System` is then no
+    /// motion at all, since every animated frame is the whole window drawn in software (#2221).
+    pub fn motion_drawn(self, software: bool) -> MotionChoice {
+        if software && self == Animations::System { MotionChoice::Off } else { self.motion() }
     }
 
     /// The runtime's motion choice: `System` is the OS's reduced-motion answer, else full motion.

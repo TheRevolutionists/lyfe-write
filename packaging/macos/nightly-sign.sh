@@ -57,7 +57,7 @@ trap cleanup EXIT
 # ---- identity: import-cert.sh, into this run's private directory ------------------------------
 # An empty GITHUB_ENV makes it print the identity instead of exporting it to later steps. It keeps
 # its own private folder under RUNNER_TEMP and names the keychain it made; that path must stay
-# inside this work directory (this app's script differs from PhotoCraft's in that layout).
+# inside this work directory (this app's script differs from Lyfe Photo's in that layout).
 imported="$(GITHUB_ENV='' RUNNER_TEMP="$WORK" bash "$HERE/import-cert.sh")"
 IDENTITY="$(sed -n 's/^MACOS_SIGN_IDENTITY=//p' <<<"$imported")"
 MACOS_KEYCHAIN="$(sed -n 's/^MACOS_KEYCHAIN=//p' <<<"$imported")"

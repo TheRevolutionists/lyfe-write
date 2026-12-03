@@ -4,7 +4,7 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 publish = false
-default-run = "wordcraft"
+default-run = "lyfe-write"
 description = "Lyfe Write desktop app"
 
 [lints]
@@ -60,8 +60,14 @@ winresource = "0.1"
 # kAEOpenDocuments Apple event, which winit doesn't handle (#27).
 craft = { workspace = true, features = ["platform-apple-events", "menu"] }
 
-[target.'cfg(all(unix, not(target_os = "macos")))'.dependencies]
+[target.'cfg(all(unix, not(any(target_os = "macos", target_os = "linux"))))'.dependencies]
 winit = { version = "0.30", default-features = false, features = ["x11"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+# Retain X11 fallback; draw Wayland client-side controls without bundled title fonts.
+winit = { version = "0.30", default-features = false, features = ["x11", "wayland-csd-adwaita-notitle"] }
+
+[target.'cfg(all(unix, not(target_os = "macos")))'.dependencies]
 # Check that the libraries winit's X11 backend opens are installed before choosing XWayland (see
 # `x11_libraries` in main.rs). Both are already in the build through winit's `x11` feature, at
 # these versions and with this feature.
@@ -75,3 +81,8 @@ craft = { workspace = true, features = ["update"] }
 # The nightly Windows identity: an explicit AppUserModelID, so Nightly gets its own taskbar
 # button instead of sharing the stable app's (#16335's rule for the suite).
 winsafe = { version = "=0.0.29", default-features = false, features = ["user", "shell"] }
+
+# The program is lyfe-write.exe (Lyfe Studio name); the package keeps its name.
+[[bin]]
+name = "lyfe-write"
+path = "src/main.rs"

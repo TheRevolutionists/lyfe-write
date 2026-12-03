@@ -20,5 +20,5 @@ The companion includes localized feature labels for every offered non-English la
 strings for the former feature labels, while retaining the exact saved tab identity
 and its command locations. It does not ban public Rust types, command IDs, document
 content or the external-format parity catalog. The companion catalog regression
-checks all renamed translations and pins the 17 shared GridCraft language/script
+checks all renamed translations and pins the 17 shared Lyfe Sheets language/script
 variants. Missing translations continue to fall back to English.

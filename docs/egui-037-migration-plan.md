@@ -384,7 +384,7 @@ changes the role to `Unknown` must fail the explicit role query.
 
 Required design. Lyfe Write is one of the eleven `craft-ui` capture consumers and adopts the
 shared helper only after CL-2F freezes it; it does not take the provisional CL-2 revision used
-by the DesignCraft/GridCraft pilots. The callback contract is:
+by the DesignCraft/Lyfe Sheets pilots. The callback contract is:
 
 - Keep request admission, paths, reply schema, settling delay and the 8 s deadline in
   `WordApp`. Each request record owns a strong completion slot and waker; the
@@ -430,10 +430,10 @@ by the DesignCraft/GridCraft pilots. The callback contract is:
 - `ui_shot` uses `Harness::render`, not the viewport callback; keep it as a separate headless
   path. Do not make `ui.render` depend on the native callback.
 - The suite has fourteen capture consumers. The eleven existing `craft-ui` consumers require
-  CL-1 and CL-2F; only the DesignCraft/GridCraft pilots use the reviewed CL-2 provisional
-  revision, and their adapters are reviewed before CL-2F freezes the API. DeckCraft, FigCraft
+  CL-1 and CL-2F; only the DesignCraft/Lyfe Sheets pilots use the reviewed CL-2 provisional
+  revision, and their adapters are reviewed before CL-2F freezes the API. Lyfe Slides, FigCraft
   and Lyfe Studio Native keep contract-compatible local adapters; `ai-egui` has no capture path.
-  Do not add `craft-ui` solely for capture; if DeckCraft/FigCraft later adopt it, Lyfe Write's
+  Do not add `craft-ui` solely for capture; if Lyfe Slides/FigCraft later adopt it, Lyfe Write's
   adapter stays unchanged.
 
 Tests: four-request/128 MiB/256 MiB admission, two outstanding requests with distinct
@@ -1107,7 +1107,7 @@ S0/P0 baseline harness + instrumentation (no production behavior)
   shared 4-request/128 MiB/256 MiB admission, geometry/DPI/zoom epoch cancel/retry,
   `RequestPaintWhileHidden` for queued hidden requests, timeout/cancel/late-result tests, forced
   hidden pass, visual review and explicit role assertions. Adopt `craft_ui::capture` only after
-  CL-2F freezes the API in S1; S2 expands stress tests. Lyfe Write needs CL-1 and CL-2F, while only the DesignCraft/GridCraft
+  CL-2F freezes the API in S1; S2 expands stress tests. Lyfe Write needs CL-1 and CL-2F, while only the DesignCraft/Lyfe Sheets
   pilots use the reviewed CL-2 provisional revision. If CL-2F is not available, wait; do not
   publish a provisional adapter.
 - **S3:** extend native grapheme/IME/bidi coverage and optional language policy on Context.
